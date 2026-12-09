@@ -42,4 +42,33 @@ $routes->group('permintaan', ['filter' => ['webauth', 'role:developer']], static
     $routes->post('(:num)/catatan', 'Web\PermintaanController::catatanTambah/$1');
 });
 
+// API (JWT Bearer). CSRF sudah dikecualikan untuk api/* di Filters.php
+$routes->group('api', ['namespace' => 'App\Controllers\Api'], static function ($routes) {
+    $routes->post('login', 'AuthController::login');
+
+    $routes->group('', ['filter' => 'apiauth'], static function ($routes) {
+        $routes->get('saya', 'AuthController::saya');
+
+        // semua peran (data dibatasi di PermintaanModel::forUser dan service)
+        $routes->get('permintaan', 'PermintaanController::index');
+        $routes->get('permintaan/(:num)', 'PermintaanController::tampil/$1');
+        $routes->get('lampiran/(:num)', 'PermintaanController::lampiranUnduh/$1');
+
+        // operator
+        $routes->group('', ['filter' => 'role:operator'], static function ($routes) {
+            $routes->post('permintaan', 'PermintaanController::simpan');
+            $routes->put('permintaan/(:num)', 'PermintaanController::perbarui/$1');
+            $routes->delete('permintaan/(:num)', 'PermintaanController::hapus/$1');
+            $routes->post('permintaan/(:num)/lampiran', 'PermintaanController::lampiranTambah/$1');
+            $routes->delete('lampiran/(:num)', 'PermintaanController::lampiranHapus/$1');
+        });
+
+        // admin dan developer
+        $routes->post('permintaan/(:num)/status', 'PermintaanController::ubahStatus/$1', ['filter' => 'role:admin,developer']);
+
+        // developer
+        $routes->post('permintaan/(:num)/catatan', 'PermintaanController::catatan/$1', ['filter' => 'role:developer']);
+    });
+});
+
 $routes->get('tes-admin', 'Web\DashboardController::index', ['filter' => ['webauth', 'role:admin']]);

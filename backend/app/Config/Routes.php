@@ -13,3 +13,5 @@ $routes->group('', ['filter' => 'webauth'], static function ($routes) {
     $routes->get('dashboard', 'Web\DashboardController::index');
     $routes->post('logout', 'Web\AuthController::logout');
 });
+
+$routes->get('tes-admin', 'Web\DashboardController::index', ['filter' => ['webauth', 'role:admin']]);

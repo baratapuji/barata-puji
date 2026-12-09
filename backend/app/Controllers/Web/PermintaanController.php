@@ -198,7 +198,7 @@ class PermintaanController extends BaseController
 
     private function user(): array
     {
-        return $this->userCache ??= (new UserModel())->find((int) session('user_id'));
+        return $this->userCache ??= \App\Services\JwtService::user();
     }
 
     // 403/404 tampil sebagai halaman galat; 422/500 kembali ke halaman sebelumnya dengan pesan

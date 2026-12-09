@@ -10,7 +10,7 @@ class RoleFilter implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
-        if (! in_array(session('peran'), $arguments ?? [], true)) {
+        if (! in_array(\App\Services\JwtService::user()['peran'] ?? null, $arguments ?? [], true)) {
             return service('response')->setStatusCode(403)->setBody('403 - Anda tidak berhak mengakses halaman ini.');
         }
     }

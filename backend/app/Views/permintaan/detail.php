@@ -2,12 +2,12 @@
 
 <?= $this->section('isi') ?>
 <?php
-$peran = session('peran');
+$peran = peran();
 $status = $p['status'];
 $galat = session('errors') ?? [];
 $aksiStatus = site_url("permintaan/{$p['id']}/status");
-$milikDev = $peran === 'developer' && (int) $p['developer_id'] === (int) session('user_id');
-$bolehUbah = $peran === 'operator' && (int) $p['pemohon_id'] === (int) session('user_id') && $status === 'diajukan';
+$milikDev = $peran === 'developer' && (int) $p['developer_id'] === (int) user_id();
+$bolehUbah = $peran === 'operator' && (int) $p['pemohon_id'] === (int) user_id() && $status === 'diajukan';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
     <h1 class="h4 mb-0"><?= esc($p['nomor']) ?> <?= badge_status($status) ?></h1>

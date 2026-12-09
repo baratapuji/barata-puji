@@ -18,11 +18,11 @@
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="<?= site_url('dashboard') ?>">Dashboard</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= site_url('permintaan') ?>">Permintaan</a></li>
-                <?php if (session('peran') === 'operator'): ?>
+                <?php if (peran() === 'operator'): ?>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('permintaan/baru') ?>">Ajukan Baru</a></li>
                 <?php endif ?>
             </ul>
-            <span class="navbar-text me-md-3"><?= esc(session('nama')) ?> (<?= esc(session('peran')) ?>)</span>
+            <span class="navbar-text me-md-3"><?= esc(nama_user()) ?> (<?= esc(peran()) ?>)</span>
             <form method="post" action="<?= site_url('logout') ?>" class="mt-2 mt-md-0">
                 <?= csrf_field() ?>
                 <button class="btn btn-outline-light btn-sm">Keluar</button>

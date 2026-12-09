@@ -4,6 +4,7 @@ namespace App\Controllers\Web;
 
 use App\Controllers\BaseController;
 use App\Services\AuthService;
+use App\Services\JwtService;
 
 class AuthController extends BaseController
 {
@@ -28,16 +29,13 @@ class AuthController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Username atau password salah.');
         }
 
-        session()->regenerate(); // cegah session fixation
-        session()->set('user_id', $user['id']);
+        $token = (new JwtService())->buat($user);
 
-        return redirect()->to('/dashboard');
+        return redirect()->to('/dashboard')->setCookie(JwtService::opsiCookie($token));
     }
 
     public function logout()
     {
-        session()->destroy();
-
-        return redirect()->to('/login');
+        return redirect()->to('/login')->deleteCookie(JwtService::COOKIE);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Filters;
 
 use App\Models\UserModel;
+use App\Services\JwtService;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -11,14 +12,15 @@ class WebAuth implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
-        $id = session('user_id');
-        $user = $id ? (new UserModel())->where('is_active', 1)->find($id) : null;
+        $token = $request->getCookie(JwtService::COOKIE);
+        $payload = $token ? (new JwtService())->verifikasi($token) : null;
+        $user = $payload ? (new UserModel())->where('is_active', 1)->find((int) $payload['sub']) : null;
 
         if (! $user) {
-            return redirect()->to('/login');
+            return redirect()->to('/login')->deleteCookie(JwtService::COOKIE);
         }
-        // selalu ambil peran terbaru dari database
-        session()->set(['nama' => $user['nama'], 'peran' => $user['peran']]);
+
+        JwtService::setUser($user); // peran terbaru dari database, bukan dari token
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)

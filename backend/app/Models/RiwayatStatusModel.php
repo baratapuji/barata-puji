@@ -43,4 +43,13 @@ class RiwayatStatusModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public function untukPermintaan(int $id): array
+    {
+        return $this->select('riwayat_status.*, users.nama AS user_nama')
+            ->join('users', 'users.id = riwayat_status.user_id')
+            ->where('permintaan_id', $id)
+            ->orderBy('waktu')->orderBy('riwayat_status.id')
+            ->findAll();
+    }
 }

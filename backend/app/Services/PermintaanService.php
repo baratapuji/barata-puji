@@ -20,6 +20,16 @@ class PermintaanService
         ];
     }
 
+    public static function pesan(): array
+    {
+        return [
+            'judul'          => ['required' => 'Judul wajib diisi.', 'max_length' => 'Judul maksimal 200 karakter.'],
+            'jenis'          => ['required' => 'Jenis wajib dipilih.', 'in_list' => 'Jenis tidak valid.'],
+            'deskripsi'      => ['required' => 'Deskripsi wajib diisi.'],
+            'target_tanggal' => ['required' => 'Target tanggal wajib diisi.', 'valid_date' => 'Format tanggal tidak valid.'],
+        ];
+    }
+
     public function buat(array $user, array $data): int
     {
         if ($user['peran'] !== Peran::OPERATOR) {
@@ -90,7 +100,7 @@ class PermintaanService
         (new PermintaanModel())->delete($id);
     }
 
-    private function cekMilikOperator(int $id, array $user): void
+    public function cekMilikOperator(int $id, array $user): void
     {
         $row = $this->ambil($id, $user);
         if ($user['peran'] !== Peran::OPERATOR || (int) $row['pemohon_id'] !== (int) $user['id']) {

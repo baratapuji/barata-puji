@@ -36,6 +36,7 @@ class Filters extends BaseFilters
         'performance'   => PerformanceMetrics::class,
         'webauth'       => \App\Filters\WebAuth::class,
         'role'          => \App\Filters\RoleFilter::class,
+        'apiauth'       => \App\Filters\ApiAuth::class,
     ];
 
     /**

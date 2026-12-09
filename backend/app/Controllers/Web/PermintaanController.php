@@ -3,11 +3,8 @@
 namespace App\Controllers\Web;
 
 use App\Controllers\BaseController;
-use App\Models\CatatanProgresModel;
 use App\Models\PerangkatDaerahModel;
 use App\Models\PermintaanModel;
-use App\Models\RiwayatStatusModel;
-use App\Models\UserModel;
 use App\Services\CatatanProgresService;
 use App\Services\LampiranService;
 use App\Services\PermintaanService;
@@ -69,25 +66,15 @@ class PermintaanController extends BaseController
 
     public function detail(int $id)
     {
-        try {
-            $p = (new PermintaanService())->ambil($id, $this->user());
+       try {
+        $data = (new PermintaanService())->detailLengkap($id, $this->user());
         } catch (StatusException $e) {
             return $this->galat($e);
         }
+        $data['judul'] = $data['p']['nomor'];
 
-        $pengguna = array_column((new UserModel())->select('id, nama')->findAll(), 'nama', 'id');
+        return view('permintaan/detail', $data);
 
-        return view('permintaan/detail', [
-            'judul'      => $p['nomor'],
-            'p'          => $p,
-            'pd'         => (new PerangkatDaerahModel())->find($p['perangkat_daerah_id'])['nama'] ?? '-',
-            'pemohon'    => $pengguna[$p['pemohon_id']] ?? '-',
-            'developer'  => $pengguna[$p['developer_id']] ?? '-',
-            'riwayat'    => (new RiwayatStatusModel())->untukPermintaan($id),
-            'progres'    => (new CatatanProgresModel())->untukPermintaan($id),
-            'lampiran'   => (new LampiranService())->daftar($id),
-            'developers' => (new UserModel())->select('id, nama')->where('peran', 'developer')->where('is_active', 1)->findAll(),
-        ]);
     }
 
     public function ubah(int $id)

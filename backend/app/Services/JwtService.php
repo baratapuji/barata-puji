@@ -8,7 +8,8 @@ use Firebase\JWT\Key;
 class JwtService
 {
     public const COOKIE = 'token';
-    private const TTL = 3600; // 1 jam
+    private const TTL = 3600;
+    public const TTL_API = 604800;           
 
     private static ?array $user = null;
 
@@ -22,12 +23,12 @@ class JwtService
         return $k;
     }
 
-    public function buat(array $user): string
+    public function buat(array $user, int $ttl = self::TTL): string
     {
-        $now = time();
+       $now = time();
+       
+       return JWT::encode(['sub' => (int) $user['id'], 'iat' => $now, 'exp' => $now + $ttl], self::kunci(), 'HS256');
 
-        // hanya id; peran selalu diambil dari database oleh WebAuth
-        return JWT::encode(['sub' => (int) $user['id'], 'iat' => $now, 'exp' => $now + self::TTL], self::kunci(), 'HS256');
     }
 
     // Mengembalikan payload, atau null kalau token rusak/kedaluwarsa

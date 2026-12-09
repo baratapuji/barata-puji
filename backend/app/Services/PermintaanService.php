@@ -5,7 +5,10 @@ namespace App\Services;
 use App\Domain\Jenis;
 use App\Domain\Peran;
 use App\Models\PermintaanModel;
+use App\Models\CatatanProgresModel;
+use App\Models\PerangkatDaerahModel;
 use App\Models\RiwayatStatusModel;
+use App\Models\UserModel;
 
 class PermintaanService
 {
@@ -123,5 +126,28 @@ class PermintaanService
         $db->query('UPDATE penomoran SET nomor_terakhir = ? WHERE tahun = ?', [$nomor, $tahun]);
 
         return sprintf('REQ-%d-%04d', $tahun, $nomor);
+    }
+
+    // Semua data untuk halaman/endpoint detail. Hak akses dicek di ambil() (403/404).
+    public function detailLengkap(int $id, array $user): array
+    {
+        $p = $this->ambil($id, $user);
+
+        $users = new UserModel();
+        $namaUser = static fn ($uid) => $uid ? ($users->select('nama')->find((int) $uid)['nama'] ?? '-') : '-';
+
+        return [
+            'p'          => $p,
+            'pd'         => (new PerangkatDaerahModel())->find($p['perangkat_daerah_id'])['nama'] ?? '-',
+            'pemohon'    => $namaUser($p['pemohon_id']),
+            'developer'  => $namaUser($p['developer_id']),
+            'riwayat'    => (new RiwayatStatusModel())->untukPermintaan($id),
+            'progres'    => (new CatatanProgresModel())->untukPermintaan($id),
+            'lampiran'   => (new LampiranService())->daftar($id),
+            // daftar developer hanya dipakai admin saat menugaskan
+            'developers' => $user['peran'] === \App\Domain\Peran::ADMIN
+                ? (new UserModel())->select('id, nama')->where('peran', 'developer')->where('is_active', 1)->findAll()
+                : [],
+        ];
     }
 }

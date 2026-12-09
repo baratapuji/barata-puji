@@ -93,6 +93,16 @@ $bolehUbah = $peran === 'operator' && (int) $p['pemohon_id'] === (int) session('
 <?php endif ?>
 
 <?php if ($milikDev && $status === 'dikerjakan'): ?>
+<div class="card mb-3"><div class="card-header">Tambah catatan progres</div><div class="card-body">
+    <form method="post" action="<?= site_url("permintaan/{$p['id']}/catatan") ?>">
+        <?= csrf_field() ?>
+        <label class="form-label" for="isi">Catatan</label>
+        <textarea id="isi" name="isi" rows="2" maxlength="2000" required class="form-control <?= isset($galat['isi']) ? 'is-invalid' : '' ?>"><?= esc(old('isi')) ?></textarea>
+        <div class="invalid-feedback"><?= esc($galat['isi'] ?? '') ?></div>
+        <button class="btn btn-outline-primary mt-2">Simpan catatan</button>
+    </form>
+</div></div>
+
 <div class="card mb-3"><div class="card-header">Selesaikan pekerjaan</div><div class="card-body">
     <form method="post" action="<?= $aksiStatus ?>">
         <?= csrf_field() ?><input type="hidden" name="ke" value="selesai">
@@ -103,6 +113,42 @@ $bolehUbah = $peran === 'operator' && (int) $p['pemohon_id'] === (int) session('
     </form>
 </div></div>
 <?php endif ?>
+
+<div class="card mb-3"><div class="card-header">Lampiran</div>
+    <?php if ($lampiran): ?>
+    <ul class="list-group list-group-flush">
+        <?php foreach ($lampiran as $l): ?>
+            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <a href="<?= site_url('permintaan/lampiran/' . $l['id']) ?>"><?= esc($l['nama_file']) ?></a>
+                    <small class="text-muted d-block"><?= esc(number_format($l['ukuran'] / 1024, 1)) ?> KB &middot; <?= esc($l['pengunggah']) ?> &middot; <?= fmt_tgl($l['created_at'], true) ?></small>
+                </div>
+                <?php if ($bolehUbah): ?>
+                    <form method="post" action="<?= site_url('permintaan/lampiran/' . $l['id'] . '/hapus') ?>" onsubmit="return confirm('Hapus lampiran ini?')">
+                        <?= csrf_field() ?>
+                        <button class="btn btn-outline-danger btn-sm">Hapus</button>
+                    </form>
+                <?php endif ?>
+            </li>
+        <?php endforeach ?>
+    </ul>
+    <?php else: ?>
+        <div class="card-body text-muted">Belum ada lampiran.</div>
+    <?php endif ?>
+    <?php if ($bolehUbah): ?>
+    <div class="card-body border-top">
+        <form method="post" action="<?= site_url("permintaan/{$p['id']}/lampiran") ?>" enctype="multipart/form-data" class="row g-2 align-items-end">
+            <?= csrf_field() ?>
+            <div class="col-md-8">
+                <label class="form-label" for="berkas">Tambah lampiran</label>
+                <input type="file" id="berkas" name="berkas" required accept=".pdf,.jpg,.jpeg,.png" class="form-control <?= isset($galat['berkas']) ? 'is-invalid' : '' ?>">
+                <div class="form-text">PDF, JPG, atau PNG, maksimal 2 MB.</div>
+            </div>
+            <div class="col-md-4"><button class="btn btn-primary">Unggah</button></div>
+        </form>
+    </div>
+    <?php endif ?>
+</div>
 
 <div class="card mb-3"><div class="card-header">Riwayat status</div>
     <div class="table-responsive">
@@ -127,7 +173,7 @@ $bolehUbah = $peran === 'operator' && (int) $p['pemohon_id'] === (int) session('
     <ul class="list-group list-group-flush">
         <?php foreach ($progres as $c): ?>
             <li class="list-group-item">
-                <div><?= esc($c['isi']) ?></div>
+                <div><?= nl2br(esc($c['isi'])) ?></div>
                 <small class="text-muted"><?= esc($c['user_nama']) ?> &middot; <?= fmt_tgl($c['created_at'], true) ?></small>
             </li>
         <?php endforeach ?>

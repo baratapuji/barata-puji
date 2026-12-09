@@ -3,12 +3,13 @@
 namespace App\Controllers\Web;
 
 use App\Controllers\BaseController;
-use App\Domain\Jenis;
 use App\Models\CatatanProgresModel;
 use App\Models\PerangkatDaerahModel;
 use App\Models\PermintaanModel;
 use App\Models\RiwayatStatusModel;
 use App\Models\UserModel;
+use App\Services\CatatanProgresService;
+use App\Services\LampiranService;
 use App\Services\PermintaanService;
 use App\Services\StatusException;
 use App\Services\StatusService;
@@ -41,13 +42,29 @@ class PermintaanController extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
+        // periksa lampiran lebih dulu, supaya permintaan tidak tersimpan kalau file ditolak
+        $berkas = $this->request->getFile('berkas');
+        $galatBerkas = LampiranService::periksa($berkas);
+        if ($galatBerkas !== null) {
+            return redirect()->back()->withInput()->with('errors', ['berkas' => $galatBerkas]);
+        }
+
         try {
             $id = (new PermintaanService())->buat($this->user(), $this->request->getPost(['judul', 'jenis', 'deskripsi', 'target_tanggal']));
         } catch (StatusException $e) {
             return $this->galat($e);
         }
 
-        return redirect()->to("permintaan/$id")->with('sukses', 'Permintaan berhasil diajukan.');
+        $pesan = 'Permintaan berhasil diajukan.';
+        if (LampiranService::adaFile($berkas)) {
+            try {
+                (new LampiranService())->simpan($id, $this->user(), $berkas);
+            } catch (StatusException $e) {
+                $pesan = 'Permintaan diajukan, tetapi lampiran gagal disimpan: ' . $e->getMessage();
+            }
+        }
+
+        return redirect()->to("permintaan/$id")->with('sukses', $pesan);
     }
 
     public function detail(int $id)
@@ -68,6 +85,7 @@ class PermintaanController extends BaseController
             'developer'  => $pengguna[$p['developer_id']] ?? '-',
             'riwayat'    => (new RiwayatStatusModel())->untukPermintaan($id),
             'progres'    => (new CatatanProgresModel())->untukPermintaan($id),
+            'lampiran'   => (new LampiranService())->daftar($id),
             'developers' => (new UserModel())->select('id, nama')->where('peran', 'developer')->where('is_active', 1)->findAll(),
         ]);
     }
@@ -125,6 +143,57 @@ class PermintaanController extends BaseController
         }
 
         return redirect()->to("permintaan/$id")->with('sukses', 'Status berhasil diubah.');
+    }
+
+    public function lampiranTambah(int $id)
+    {
+        $berkas = $this->request->getFile('berkas');
+        if (! LampiranService::adaFile($berkas)) {
+            return redirect()->back()->with('error', 'Pilih file terlebih dahulu.');
+        }
+
+        try {
+            (new LampiranService())->simpan($id, $this->user(), $berkas);
+        } catch (StatusException $e) {
+            return $this->galat($e);
+        }
+
+        return redirect()->to("permintaan/$id")->with('sukses', 'Lampiran berhasil diunggah.');
+    }
+
+    public function lampiranUnduh(int $id)
+    {
+        try {
+            $file = (new LampiranService())->untukUnduh($id, $this->user());
+        } catch (StatusException $e) {
+            return $this->galat($e);
+        }
+
+        return $this->response->download($file['path'], null, true)
+            ->setFileName($file['nama_file'])
+            ->setHeader('X-Content-Type-Options', 'nosniff');
+    }
+
+    public function lampiranHapus(int $id)
+    {
+        try {
+            $permintaanId = (new LampiranService())->hapus($id, $this->user());
+        } catch (StatusException $e) {
+            return $this->galat($e);
+        }
+
+        return redirect()->to("permintaan/$permintaanId")->with('sukses', 'Lampiran berhasil dihapus.');
+    }
+
+    public function catatanTambah(int $id)
+    {
+        try {
+            (new CatatanProgresService())->tambah($id, $this->user(), (string) $this->request->getPost('isi'));
+        } catch (StatusException $e) {
+            return $this->galat($e);
+        }
+
+        return redirect()->to("permintaan/$id")->with('sukses', 'Catatan progres ditambahkan.');
     }
 
     private function user(): array

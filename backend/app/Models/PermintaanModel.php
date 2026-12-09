@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domain\Peran;
 use CodeIgniter\Model;
 
 class PermintaanModel extends Model
@@ -43,4 +44,14 @@ class PermintaanModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public function forUser(array $user): static
+    {
+        return match ($user['peran']) {
+            Peran::ADMIN => $this,
+            Peran::DEVELOPER => $this->where('developer_id', $user['id']),
+            Peran::OPERATOR => $this->where('perangkat_daerah_id', $user['perangkat_daerah_id']),
+            default => throw new \InvalidArgumentException('Peran tidak valid.'),
+        };
+    }
 }

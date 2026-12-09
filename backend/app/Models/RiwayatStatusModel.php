@@ -6,7 +6,7 @@ use CodeIgniter\Model;
 
 class RiwayatStatusModel extends Model
 {
-    protected $table            = 'riwayatstatus';
+    protected $table            = 'riwayat_status';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';

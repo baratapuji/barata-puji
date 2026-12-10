@@ -14,6 +14,12 @@ class Riwayat {
       );
 }
 
+class Pilihan {
+  final int id;
+  final String nama;
+  Pilihan({required this.id, required this.nama});
+}
+
 class Catatan {
   final String isi, oleh, waktu;
   Catatan({required this.isi, required this.oleh, required this.waktu});
@@ -44,11 +50,14 @@ class Detail {
   final List<Riwayat> riwayat;
   final List<Catatan> progres;
   final List<Lampiran> lampiran;
+  final List<Pilihan> developers;
+  final List<String> opsiPrioritas;
 
   Detail({
     required this.id, required this.nomor, required this.judul, required this.jenis, required this.status,
     required this.deskripsi, required this.targetTanggal, this.prioritas, required this.perangkatDaerah,
     required this.pemohon, required this.developer, required this.riwayat, required this.progres, required this.lampiran,
+    required this.developers, required this.opsiPrioritas,
   });
 
   factory Detail.dariJson(Map<String, dynamic> j) {
@@ -71,6 +80,8 @@ class Detail {
       riwayat: daftar('riwayat', Riwayat.dariJson),
       progres: daftar('progres', Catatan.dariJson),
       lampiran: daftar('lampiran', Lampiran.dariJson),
+      developers: daftar('developers', (m) => Pilihan(id: int.parse(m['id'].toString()), nama: _s(m['nama']))),
+      opsiPrioritas: (j['opsiPrioritas'] as List? ?? []).map((e) => e.toString()).toList(),
     );
   }
 }

@@ -136,16 +136,21 @@ class PermintaanService
         $users = new UserModel();
         $namaUser = static fn ($uid) => $uid ? ($users->select('nama')->find((int) $uid)['nama'] ?? '-') : '-';
 
+        $developers = [];
+        if ($user['peran'] === \App\Domain\Peran::ADMIN) {
+            $developers = (new UserModel())->select('id, nama')->where('peran', 'developer')->where('is_active', 1)->findAll();
+        }
+
         return [
-            'p'          => $p,
-            'pd'         => (new PerangkatDaerahModel())->find($p['perangkat_daerah_id'])['nama'] ?? '-',
-            'pemohon'    => $namaUser($p['pemohon_id']),
-            'developer'  => $namaUser($p['developer_id']),
-            'riwayat'    => (new RiwayatStatusModel())->untukPermintaan($id),
-            'progres'    => (new CatatanProgresModel())->untukPermintaan($id),
-            'lampiran'   => (new LampiranService())->daftar($id),
-            // daftar developer hanya dipakai admin saat menugaskan
-            'developers' => $user['peran'] === \App\Domain\Peran::ADMIN
+            'p'             => $p,
+            'pd'            => (new PerangkatDaerahModel())->find($p['perangkat_daerah_id'])['nama'] ?? '-',
+            'pemohon'       => $namaUser($p['pemohon_id']),
+            'developer'     => $namaUser($p['developer_id']),
+            'riwayat'       => (new RiwayatStatusModel())->untukPermintaan($id),
+            'progres'       => (new CatatanProgresModel())->untukPermintaan($id),
+            'lampiran'      => (new LampiranService())->daftar($id),
+            'developers'    => $developers,
+            'opsiPrioritas' => \App\Domain\Status::PRIORITAS
                 ? (new UserModel())->select('id, nama')->where('peran', 'developer')->where('is_active', 1)->findAll()
                 : [],
         ];

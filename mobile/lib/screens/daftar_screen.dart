@@ -14,7 +14,9 @@ class _DaftarScreenState extends State<DaftarScreen> {
   late Future<List<Permintaan>> _data = PermintaanService().daftar();
 
   Future<void> _muatUlang() async {
-    setState(() => _data = PermintaanService().daftar());
+    setState(() {
+      _data = PermintaanService().daftar();
+  });
     try {
       await _data;
     } catch (_) {}

@@ -13,7 +13,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   late Future<Dashboard> _data = DashboardService().ambil();
 
   Future<void> _muatUlang() async {
-    setState(() => _data = DashboardService().ambil());
+    setState(() {
+      _data = DashboardService().ambil();
+  });
     try {
       await _data;
     } catch (_) {}

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/detail.dart';
 import '../services/permintaan_service.dart';
 import '../widgets/status_chip.dart';
+import '../state/auth_state.dart';
+import '../widgets/aksi_status.dart';
 
 class DetailScreen extends StatefulWidget {
   final int id;
@@ -15,7 +18,9 @@ class _DetailScreenState extends State<DetailScreen> {
   late Future<Detail> _data = PermintaanService().detail(widget.id);
 
   Future<void> _muatUlang() async {
-    setState(() => _data = PermintaanService().detail(widget.id));
+    setState(() {
+      _data = PermintaanService().detail(widget.id);
+  });
     try {
       await _data;
     } catch (_) {}
@@ -57,8 +62,10 @@ class _DetailScreenState extends State<DetailScreen> {
               return ListView(children: [Padding(padding: const EdgeInsets.all(24), child: Text('${snap.error}', textAlign: TextAlign.center))]);
             }
             final d = snap.data!;
+            final peran = context.read<AuthState>().user!.peran;
             return ListView(padding: const EdgeInsets.all(16), children: [
               Row(children: [Expanded(child: Text(d.judul, style: Theme.of(context).textTheme.titleLarge)), const SizedBox(width: 8), StatusChip(d.status)]),
+              AksiStatus(detail: d, peran: peran, onBerubah: _muatUlang),
               _kartu('Informasi', [
                 _baris('Jenis', judulHuruf(d.jenis)),
                 _baris('Perangkat daerah', d.perangkatDaerah),

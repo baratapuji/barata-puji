@@ -25,6 +25,8 @@ class _LoginScreenState extends State<LoginScreen> {
       await context.read<AuthState>().masuk(_user.text.trim(), _pass.text);
     } on ApiException catch (e) {
       if (mounted) setState(() => _galat = e.pesan);
+    } catch (e) {
+      if (mounted) setState(() => _galat = 'Galat: $e');
     } finally {
       if (mounted) setState(() => _proses = false);
     }

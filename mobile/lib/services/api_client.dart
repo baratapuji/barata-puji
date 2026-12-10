@@ -41,12 +41,18 @@ class ApiClient {
       throw ApiException(0, 'Tidak dapat terhubung ke server.');
     }
 
-    final data = res.body.isEmpty ? <String, dynamic>{} : jsonDecode(res.body) as Map<String, dynamic>;
+    Map<String, dynamic> data = {};
+    try {
+      if (res.body.isNotEmpty) data = jsonDecode(res.body) as Map<String, dynamic>;
+    } catch (_) {
+      // balasan bukan JSON (halaman error HTML, dll.)
+      throw ApiException(res.statusCode, 'Server membalas ${res.statusCode} (bukan JSON). Cek log backend.');
+    }
     if (res.statusCode >= 200 && res.statusCode < 300) return data;
 
     // 401 di luar login berarti token kedaluwarsa atau user dinonaktifkan
     if (res.statusCode == 401 && path != '/login') saatTidakSah?.call();
-    throw ApiException(res.statusCode, (data['pesan'] ?? 'Terjadi kesalahan.').toString(),
+    throw ApiException(res.statusCode, (data['pesan'] ?? 'Terjadi kesalahan (${res.statusCode}).').toString(),
         Map<String, dynamic>.from(data['galat'] is Map ? data['galat'] as Map : {}));
   }
 }

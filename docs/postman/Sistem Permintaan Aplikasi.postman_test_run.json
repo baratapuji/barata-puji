@@ -1,0 +1,308 @@
+{
+	"id": "adb9b198-e049-4c8c-9ce9-1d3f186b5c72",
+	"name": "Sistem Permintaan Aplikasi",
+	"timestamp": "2026-12-10T16:04:27.765Z",
+	"collection_id": "55171486-d474e198-24c6-4a62-ae0e-34d788802164",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 0,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-10T16:04:19.605Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "2f57e9bd-25b1-47c3-9a8c-88eef53b0486",
+			"name": "Login",
+			"url": "http://localhost:8080/api/login",
+			"time": 1020,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				1020
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "b98010e0-cf70-46a4-bd04-9f74e9a99e87",
+			"name": "Get Profil Saya",
+			"url": "http://localhost:8080/api/saya",
+			"time": 358,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				358
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "492fc9bf-0810-42d3-a91c-634345478362",
+			"name": "Get Dashboard",
+			"url": "http://localhost:8080/api/dashboard",
+			"time": 444,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				444
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "db26b365-e85c-42ed-9d28-ec0a0e038666",
+			"name": "Get Opsi Dropdown",
+			"url": "http://localhost:8080/api/opsi",
+			"time": 280,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				280
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "ca548002-ef09-45f2-ab3d-cc5506593428",
+			"name": "Get Daftar Permintaan",
+			"url": "http://localhost:8080/api/permintaan?status=diajukan",
+			"time": 294,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				294
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "35b35d33-bf10-425b-88aa-e5a4b11f5ab9",
+			"name": "Get Detail Permintaan",
+			"url": "http://localhost:8080/api/permintaan/1",
+			"time": 445,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				445
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "6b1fb430-f284-4745-8a82-7466ff9ca682",
+			"name": "Buat Permintaan Baru",
+			"url": "http://localhost:8080/api/permintaan",
+			"time": 370,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				370
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "9fce8232-fc3b-460d-9f00-2744fc8a407c",
+			"name": "Ubah Permintaan",
+			"url": "http://localhost:8080/api/permintaan/1",
+			"time": 931,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				931
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "6994d6ac-2c87-483b-8c11-a4905621ec29",
+			"name": "Hapus Permintaan",
+			"url": "http://localhost:8080/api/permintaan/1",
+			"time": 349,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				349
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "abfd9e19-e36b-4eaf-941a-f950fd19a748",
+			"name": "Get List Pengguna",
+			"url": "http://localhost:8080/api/pengguna",
+			"time": 353,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				353
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "c162ee06-7e3d-4140-b817-3fb5bc73dc00",
+			"name": "Get List Perangkat Daerah",
+			"url": "http://localhost:8080/api/perangkat-daerah",
+			"time": 385,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				385
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "c8a61eab-88b7-48a1-9fb5-ab2a9357c386",
+			"name": "Ubah Status (Verifikasi/Tolak/Setujui/Selesai)",
+			"url": "http://localhost:8080/api/permintaan/1/status",
+			"time": 410,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Content"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				410
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "c43fb638-89ac-4392-a615-5d5282289c5b",
+			"name": "Tambah Catatan Progres",
+			"url": "http://localhost:8080/api/permintaan/1/catatan",
+			"time": 422,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				422
+			],
+			"allTests": [
+				{}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 6061,
+	"collection": {
+		"requests": [
+			{
+				"id": "2f57e9bd-25b1-47c3-9a8c-88eef53b0486",
+				"method": "POST"
+			},
+			{
+				"id": "b98010e0-cf70-46a4-bd04-9f74e9a99e87",
+				"method": "GET"
+			},
+			{
+				"id": "492fc9bf-0810-42d3-a91c-634345478362",
+				"method": "GET"
+			},
+			{
+				"id": "db26b365-e85c-42ed-9d28-ec0a0e038666",
+				"method": "GET"
+			},
+			{
+				"id": "ca548002-ef09-45f2-ab3d-cc5506593428",
+				"method": "GET"
+			},
+			{
+				"id": "35b35d33-bf10-425b-88aa-e5a4b11f5ab9",
+				"method": "GET"
+			},
+			{
+				"id": "6b1fb430-f284-4745-8a82-7466ff9ca682",
+				"method": "POST"
+			},
+			{
+				"id": "9fce8232-fc3b-460d-9f00-2744fc8a407c",
+				"method": "PUT"
+			},
+			{
+				"id": "6994d6ac-2c87-483b-8c11-a4905621ec29",
+				"method": "DELETE"
+			},
+			{
+				"id": "abfd9e19-e36b-4eaf-941a-f950fd19a748",
+				"method": "GET"
+			},
+			{
+				"id": "c162ee06-7e3d-4140-b817-3fb5bc73dc00",
+				"method": "GET"
+			},
+			{
+				"id": "c8a61eab-88b7-48a1-9fb5-ab2a9357c386",
+				"method": "POST"
+			},
+			{
+				"id": "c43fb638-89ac-4392-a615-5d5282289c5b",
+				"method": "POST"
+			}
+		]
+	}
+}

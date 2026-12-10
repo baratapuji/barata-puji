@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- WAJIB ADA: File Tema Kita -->
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('favicon.svg') ?>">
     
     <?= $this->renderSection('css') ?>
 </head>

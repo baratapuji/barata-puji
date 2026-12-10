@@ -3,7 +3,6 @@
 Prototipe sistem pengelolaan permintaan pengembangan aplikasi perangkat daerah (Diskominfo Kabupaten Lampung Utara). Proyek terdiri dari **backend + API**, **web**, dan **aplikasi mobile Android**.
 
 **Kode hash:** `ac6bc5a0e191033a6f87aabb5ae2f9075334bdb2`
-**Web:** 'https://importantly-condos-population-controls.trycloudflare.com'
 
 ## Daftar isi
 

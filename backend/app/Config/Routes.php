@@ -48,6 +48,7 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], static function ($
 
     $routes->group('', ['filter' => 'apiauth'], static function ($routes) {
         $routes->get('saya', 'AuthController::saya');
+        $routes->get('dashboard', 'DashboardController::index');
 
         // semua peran (data dibatasi di PermintaanModel::forUser dan service)
         $routes->get('permintaan', 'PermintaanController::index');

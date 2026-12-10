@@ -1,4 +1,4 @@
 class Config {
   
-  static const baseUrl = 'https://tier-beautifully-rpg-life.trycloudflare.com/api';
+  static const baseUrl = 'https://importantly-condos-population-controls.trycloudflare.com/api';
 }

@@ -4,9 +4,21 @@ import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'state/auth_state.dart';
 import 'theme/app_theme.dart';
+import 'config.dart';
 
-void main() {
-  runApp(ChangeNotifierProvider(create: (_) => AuthState()..mulai(), child: const App()));
+void main() async {
+  // Wajib dipanggil sebelum menggunakan SharedPreferences
+  WidgetsFlutterBinding.ensureInitialized(); 
+  
+  // Muat URL API dari pengaturan (atau gunakan default jika belum pernah diubah)
+  await Config.load(); 
+
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => AuthState()..mulai(),
+      child: const App(),
+    ),
+  );
 }
 
 class App extends StatelessWidget {

@@ -39,6 +39,7 @@ body {
   color: var(--spa-text);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
+  overflow-x: hidden;
 }
 h1,h2,h3,h4,h5,h6 { letter-spacing: -0.02em; font-weight: 700; }
 a { color: var(--spa-primary); text-decoration: none; }

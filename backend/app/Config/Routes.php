@@ -14,6 +14,29 @@ $routes->group('', ['filter' => 'webauth'], static function ($routes) {
     $routes->post('logout', 'Web\AuthController::logout');
 });
 
+
+// ==========================================
+// ADMIN MASTER DATA
+// ==========================================
+$routes->group('', ['filter' => ['webauth', 'role:admin']], static function ($routes) {
+    
+    // Master Pengguna
+    $routes->get('pengguna', 'Web\PenggunaController::index');
+    $routes->get('pengguna/baru', 'Web\PenggunaController::baru');
+    $routes->post('pengguna', 'Web\PenggunaController::simpan');
+    $routes->get('pengguna/(:num)/ubah', 'Web\PenggunaController::ubah/$1');
+    $routes->post('pengguna/(:num)/ubah', 'Web\PenggunaController::perbarui/$1');
+    $routes->post('pengguna/(:num)/hapus', 'Web\PenggunaController::hapus/$1');
+
+    // Master Perangkat Daerah
+    $routes->get('perangkat-daerah', 'Web\PerangkatDaerahController::index');
+    $routes->get('perangkat-daerah/baru', 'Web\PerangkatDaerahController::baru');
+    $routes->post('perangkat-daerah', 'Web\PerangkatDaerahController::simpan');
+    $routes->get('perangkat-daerah/(:num)/ubah', 'Web\PerangkatDaerahController::ubah/$1');
+    $routes->post('perangkat-daerah/(:num)/ubah', 'Web\PerangkatDaerahController::perbarui/$1');
+    $routes->post('perangkat-daerah/(:num)/hapus', 'Web\PerangkatDaerahController::hapus/$1');
+});
+
 // semua peran (data dibatasi di PermintaanModel::forUser)
 $routes->group('permintaan', ['filter' => 'webauth'], static function ($routes) {
     $routes->get('', 'Web\PermintaanController::index');

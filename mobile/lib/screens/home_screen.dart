@@ -5,6 +5,8 @@ import '../theme/app_theme.dart';
 import '../widgets/user_profil.dart';
 import 'daftar_screen.dart';
 import 'dashboard_screen.dart';
+import 'pengguna_screen.dart';            // <-- Tambahan import
+import 'perangkat_daerah_screen.dart';   // <-- Tambahan import
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -18,6 +20,46 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthState>().user!;
+    final isAdmin = user.peran == 'admin';
+
+    // Daftar judul di AppBar berdasarkan tab yang aktif
+    final titles = [
+      'Dashboard',
+      'Permintaan',
+      if (isAdmin) 'Data Pengguna',
+      if (isAdmin) 'Perangkat Daerah',
+    ];
+
+    // Daftar halaman yang ditampilkan
+    final screens = [
+      const DashboardScreen(),
+      const DaftarScreen(),
+      if (isAdmin) const PenggunaScreen(),
+      if (isAdmin) const PerangkatDaerahScreen(),
+    ];
+
+    // Daftar menu di navigasi bawah
+    final destinations = [
+      const NavigationDestination(
+          icon: Icon(Icons.dashboard_outlined),
+          selectedIcon: Icon(Icons.dashboard), 
+          label: 'Dashboard'),
+      const NavigationDestination(
+          icon: Icon(Icons.list_alt_outlined),
+          selectedIcon: Icon(Icons.list_alt), 
+          label: 'Permintaan'),
+      if (isAdmin)
+        const NavigationDestination(
+            icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people), 
+            label: 'Pengguna'),
+      if (isAdmin)
+        const NavigationDestination(
+            icon: Icon(Icons.business_outlined),
+            selectedIcon: Icon(Icons.business), 
+            label: 'Perangkat Daerah'),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -34,7 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 16),
             ),
             const SizedBox(width: 10),
-            Text(_tab == 0 ? 'Dashboard' : 'Permintaan',
+            // Judul dinamis mengikuti tab yang dipilih
+            Text(titles[_tab], 
                 style: const TextStyle(fontWeight: FontWeight.w700,
                     fontSize: 17, letterSpacing: -0.3)),
           ],
@@ -83,17 +126,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: IndexedStack(index: _tab,
-          children: const [DashboardScreen(), DaftarScreen()]),
+      // Body dan NavigationBar sekarang dinamis menggunakan variabel arrays di atas
+      body: IndexedStack(index: _tab, children: screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.dashboard_outlined),
-              selectedIcon: Icon(Icons.dashboard), label: 'Dashboard'),
-          NavigationDestination(icon: Icon(Icons.list_alt_outlined),
-              selectedIcon: Icon(Icons.list_alt), label: 'Permintaan'),
-        ],
+        destinations: destinations,
       ),
     );
   }

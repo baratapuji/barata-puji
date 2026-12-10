@@ -88,6 +88,12 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], static function ($
             $routes->delete('lampiran/(:num)', 'PermintaanController::lampiranHapus/$1');
         });
 
+        // Khusus Admin
+        $routes->group('', ['filter' => 'role:admin'], static function ($routes) {
+            $routes->get('pengguna', 'MasterDataController::pengguna');
+            $routes->get('perangkat-daerah', 'MasterDataController::perangkatDaerah');
+        });
+
         // admin dan developer
         $routes->post('permintaan/(:num)/status', 'PermintaanController::ubahStatus/$1', ['filter' => 'role:admin,developer']);
 

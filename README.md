@@ -1,6 +1,8 @@
 Sistem Pengelolaan Permintaan Pengembangan Aplikasi
 Prototipe Sistem Pengelolaan Permintaan Pengembangan Aplikasi Perangkat Daerah (Diskominfo Kabupaten Lampung Utara). Proyek ini terdiri dari Web Backend/API, Frontend Web, dan Aplikasi Mobile (Android).
 
+Kode HASH : ac6bc5a0e191033a6f87aabb5ae2f9075334bdb2
+
 1. Identitas
 Nama Peserta: Puji Barata
 

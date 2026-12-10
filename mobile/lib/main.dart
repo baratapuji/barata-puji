@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'state/auth_state.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(ChangeNotifierProvider(create: (_) => AuthState()..mulai(), child: const App()));
@@ -16,7 +17,8 @@ class App extends StatelessWidget {
     final auth = context.watch<AuthState>();
     return MaterialApp(
       title: 'Barata Puji',
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      debugShowCheckedModeBanner: false,          // ← TAMBAH (hilangkan banner debug)
+      theme: AppTheme.light,  
       home: !auth.siap
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : auth.user == null

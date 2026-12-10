@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/api_client.dart';
 import '../state/auth_state.dart';
+import '../theme/app_theme.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -33,11 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   @override
-  void dispose() {
-    _user.dispose();
-    _pass.dispose();
-    super.dispose();
-  }
+  void dispose() { _user.dispose(); _pass.dispose(); super.dispose(); }
 
   @override
   Widget build(BuildContext context) {
@@ -48,29 +45,92 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text('Barata Puji', style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
-                const SizedBox(height: 24),
-                TextField(controller: _user, decoration: const InputDecoration(labelText: 'Username', border: OutlineInputBorder())),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _pass,
-                  obscureText: true,
-                  onSubmitted: (_) => _masuk(),
-                  decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
-                ),
-                if (_galat != null) Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Text(_galat!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: _proses ? null : _masuk,
-                  child: _proses
-                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('Masuk'),
-                ),
-              ]),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 56, height: 56,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [AppColors.primary, Color(0xFF7C3AED)],
+                          begin: Alignment.topLeft, end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withValues(alpha: 0.4),
+                            blurRadius: 16, offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 26),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text('Permintaan Aplikasi',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800,
+                          letterSpacing: -0.5, color: AppColors.text)),
+                  const SizedBox(height: 4),
+                  const Text('Sistem Pengelolaan Permintaan\nPengembangan Aplikasi',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.4)),
+                  const SizedBox(height: 32),
+                  if (_galat != null) ...[
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.ditolakBg,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: AppColors.ditolakBd),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.error_outline, size: 18, color: AppColors.ditolakFg),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(_galat!,
+                                style: const TextStyle(fontSize: 12.5, color: AppColors.ditolakFg)),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+                  TextField(
+                    controller: _user,
+                    textInputAction: TextInputAction.next,
+                    decoration: const InputDecoration(
+                      labelText: 'Username',
+                      prefixIcon: Icon(Icons.person_outline, size: 20),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _pass,
+                    obscureText: true,
+                    onSubmitted: (_) => _masuk(),
+                    decoration: const InputDecoration(
+                      labelText: 'Password',
+                      prefixIcon: Icon(Icons.lock_outline, size: 20),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  FilledButton(
+                    onPressed: _proses ? null : _masuk,
+                    child: _proses
+                        ? const SizedBox(height: 18, width: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                        : const Text('Masuk'),
+                  ),
+                  const SizedBox(height: 24),
+                  const Text('Khusus pegawai Diskominfo & perangkat daerah',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 11, color: AppColors.faint)),
+                ],
+              ),
             ),
           ),
         ),

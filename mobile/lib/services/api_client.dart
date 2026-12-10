@@ -22,9 +22,62 @@ class ApiClient {
   static Future<String?> token() => _storage.read(key: _kunciToken);
   static Future<void> simpanToken(String t) => _storage.write(key: _kunciToken, value: t);
   static Future<void> hapusToken() => _storage.delete(key: _kunciToken);
-
+ 
   static Future<Map<String, dynamic>> get(String path) => _kirim('GET', path);
   static Future<Map<String, dynamic>> post(String path, [Map<String, dynamic>? body]) => _kirim('POST', path, body);
+
+  static Future<Map<String, dynamic>> put(String path, Map<String, dynamic> body) => _kirim('PUT', path, body);
+  static Future<Map<String, dynamic>> delete(String path) => _kirim('DELETE', path);
+
+  static ApiException _galat(http.Response res, String path) {
+    Map<String, dynamic> data = {};
+    try {
+      if (res.body.isNotEmpty) data = jsonDecode(res.body) as Map<String, dynamic>;
+    } catch (_) {}
+    if (res.statusCode == 401 && path != '/login') saatTidakSah?.call();
+    return ApiException(
+      res.statusCode,
+      (data['pesan'] ?? 'Terjadi kesalahan (${res.statusCode}).').toString(),
+      Map<String, dynamic>.from(data['galat'] is Map ? data['galat'] as Map : {}),
+    );
+  }
+
+  // unggah satu file (multipart); server memeriksa ukuran dan jenis aslinya
+  static Future<Map<String, dynamic>> unggah(String path, String field, String lokasiFile) async {
+    final t = await token();
+    final req = http.MultipartRequest('POST', Uri.parse('${Config.baseUrl}$path'))..headers['Accept'] = 'application/json';
+    if (t != null) req.headers['Authorization'] = 'Bearer $t';
+    req.files.add(await http.MultipartFile.fromPath(field, lokasiFile));
+
+    http.Response res;
+    try {
+      res = await http.Response.fromStream(await req.send().timeout(const Duration(seconds: 60)));
+    } catch (_) {
+      throw ApiException(0, 'Tidak dapat terhubung ke server.');
+    }
+    if (res.statusCode >= 200 && res.statusCode < 300) {
+      try {
+        return jsonDecode(res.body) as Map<String, dynamic>;
+      } catch (_) {
+        return {};
+      }
+    }
+    throw _galat(res, path);
+  }
+
+  static Future<List<int>> unduhBytes(String path) async {
+    final t = await token();
+    http.Response res;
+    try {
+      res = await http
+          .get(Uri.parse('${Config.baseUrl}$path'), headers: {if (t != null) 'Authorization': 'Bearer $t'})
+          .timeout(const Duration(seconds: 60));
+    } catch (_) {
+      throw ApiException(0, 'Tidak dapat terhubung ke server.');
+    }
+    if (res.statusCode >= 200 && res.statusCode < 300) return res.bodyBytes;
+    throw _galat(res, path);
+  }
 
   static Future<Map<String, dynamic>> _kirim(String metode, String path, [Map<String, dynamic>? body]) async {
     final t = await token();

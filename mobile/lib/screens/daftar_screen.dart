@@ -1,8 +1,11 @@
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
+import '../state/auth_state.dart';
 import '../models/permintaan.dart';
 import '../services/permintaan_service.dart';
 import '../widgets/status_chip.dart';
 import 'detail_screen.dart';
+import 'form_screen.dart';
 
 class DaftarScreen extends StatefulWidget {
   const DaftarScreen({super.key});
@@ -22,9 +25,11 @@ class _DaftarScreenState extends State<DaftarScreen> {
     } catch (_) {}
   }
 
-  @override
+    @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
+    final operator = context.watch<AuthState>().user?.peran == 'operator';
+
+    final daftar = RefreshIndicator(
       onRefresh: _muatUlang,
       child: FutureBuilder<List<Permintaan>>(
         future: _data,
@@ -38,6 +43,7 @@ class _DaftarScreenState extends State<DaftarScreen> {
             return ListView(children: const [Padding(padding: EdgeInsets.all(24), child: Text('Belum ada permintaan.', textAlign: TextAlign.center))]);
           }
           return ListView.separated(
+            padding: const EdgeInsets.only(bottom: 88),
             itemCount: rows.length,
             separatorBuilder: (_, __) => const Divider(height: 1),
             itemBuilder: (_, i) {
@@ -48,7 +54,7 @@ class _DaftarScreenState extends State<DaftarScreen> {
                 trailing: StatusChip(p.status),
                 onTap: () async {
                   await Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailScreen(id: p.id, nomor: p.nomor)));
-                  _muatUlang(); // status bisa berubah setelah dari detail
+                  _muatUlang();
                 },
               );
             },
@@ -56,5 +62,22 @@ class _DaftarScreenState extends State<DaftarScreen> {
         },
       ),
     );
+
+    return Stack(children: [
+      Positioned.fill(child: daftar),
+      if (operator)
+        Positioned(
+          right: 16,
+          bottom: 16,
+          child: FloatingActionButton.extended(
+            icon: const Icon(Icons.add),
+            label: const Text('Ajukan'),
+            onPressed: () async {
+              final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => const FormScreen()));
+              if (ok == true) _muatUlang();
+            },
+          ),
+        ),
+    ]);
   }
 }

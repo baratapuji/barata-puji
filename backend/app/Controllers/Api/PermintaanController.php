@@ -27,6 +27,11 @@ class PermintaanController extends ApiController
         }
     }
 
+    public function opsi()
+    {
+        return $this->response->setJSON(['jenis' => \App\Domain\Jenis::DAFTAR]);
+    }
+
     public function simpan()
     {
         $in = $this->masukan();

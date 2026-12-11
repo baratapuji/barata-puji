@@ -5,7 +5,7 @@ Prototipe sistem pengelolaan permintaan pengembangan aplikasi perangkat daerah (
 **Kode hash:** `ac6bc5a0e191033a6f87aabb5ae2f9075334bdb2`
 
 **API MOBILE**
-‘https://trademarks-terrain/pty/lexington.trycloudflare.com/api’
+‘https://trademarks-terrai-pty-lexington.trycloudflare.com/api’
 
 ## Daftar isi
 

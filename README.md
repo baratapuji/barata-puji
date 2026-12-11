@@ -242,13 +242,6 @@ curl http://localhost:8080/api/permintaan \
 - Operator: ajukan, ubah, hapus permintaan dan lampiran (web dan mobile).
 - Mobile: login, dashboard, daftar, detail (riwayat, catatan progres, lampiran), aksi status sesuai peran, ajukan/ubah/hapus, unggah dan buka lampiran, logout.
 
-### Belum selesai
-
-- Master data web untuk Admin: CRUD Pengguna dan Perangkat Daerah.
-- Endpoint `/api/logout` dengan pencabutan token. Saat ini logout pada mobile menghapus token di perangkat, sedangkan token tetap sah di server hingga kedaluwarsa (7 hari) atau user dinonaktifkan.
-- Layar pengaturan alamat API di dalam aplikasi mobile (saat ini lewat parameter build `API_URL`).
-- Mode offline: membutuhkan sinkronisasi basis data lokal; aplikasi saat ini bergantung pada koneksi langsung ke API agar validasi status tetap akurat.
-
 ## 10. Library pihak ketiga
 
 **Backend dan web**

@@ -5,10 +5,10 @@ Prototipe sistem pengelolaan permintaan pengembangan aplikasi perangkat daerah (
 **Kode hash:** `ac6bc5a0e191033a6f87aabb5ae2f9075334bdb2`
 
 **API MOBILE**
-`https://laid-mortgage-underground-written.trycloudflare.com/api`
+`https://henderson-lee-bookstore-local.trycloudflare.com/api`
 
 **WEB**
-`https://laid-mortgage-underground-written.trycloudflare.com`
+`https://henderson-lee-bookstore-local.trycloudflare.com`
 
 ## Daftar isi
 

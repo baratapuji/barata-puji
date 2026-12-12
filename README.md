@@ -5,10 +5,10 @@ Prototipe sistem pengelolaan permintaan pengembangan aplikasi perangkat daerah (
 **Kode hash:** `ac6bc5a0e191033a6f87aabb5ae2f9075334bdb2`
 
 **API MOBILE**
-`https://against-overseas-lancaster-navy.trycloudflare.com/api`
+`https://laid-mortgage-underground-written.trycloudflare.com/api`
 
 **WEB**
-`https://against-overseas-lancaster-navy.trycloudflare.com`
+`https://laid-mortgage-underground-written.trycloudflare.com`
 
 ## Daftar isi
 

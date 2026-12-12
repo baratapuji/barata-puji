@@ -261,3 +261,5 @@ curl http://localhost:8080/api/permintaan \
 - `file_picker` (memilih berkas)
 - `path_provider` (folder sementara untuk unduhan)
 - `open_filex` (membuka lampiran)
+
+![visitors](https://visitor-badge.laobi.icu/badge?page_id=baratapuji.barata-puji)

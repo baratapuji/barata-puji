@@ -5,10 +5,10 @@ Prototipe sistem pengelolaan permintaan pengembangan aplikasi perangkat daerah (
 **Kode hash:** `ac6bc5a0e191033a6f87aabb5ae2f9075334bdb2`
 
 **API MOBILE**
-`https://continued-musical-geek-ciao.trycloudflare.com/api`
+`https://against-overseas-lancaster-navy.trycloudflare.com/api`
 
 **WEB**
-`https://southern-fioricet-chemical-program.trycloudflare.com`
+`https://against-overseas-lancaster-navy.trycloudflare.com`
 
 ## Daftar isi
 

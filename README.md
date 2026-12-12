@@ -6,8 +6,9 @@ Prototipe sistem pengelolaan permintaan pengembangan aplikasi perangkat daerah (
 
 **API MOBILE**
 `https://continued-musical-geek-ciao.trycloudflare.com/api`
+
 **WEB**
-`https://continued-musical-geek-ciao.trycloudflare.com`
+`https://southern-fioricet-chemical-program.trycloudflare.com`
 
 ## Daftar isi
 
